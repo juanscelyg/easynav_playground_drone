@@ -152,10 +152,20 @@ def generate_launch_description():
         output='screen'
     )
 
+    micro_ros_agent = ExecuteProcess(
+        cmd=[
+            'ros2',
+            'launch',
+            'micro_ros_agent',
+            'micro_ros_agent_launch.py'
+        ],
+        output='screen'
+    )
+
     roboligo = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(
             get_package_share_directory('roboligo'),
-            'launch', 'roboligo.launch.py')),
+            'launch', 'roboligo_px4.launch.py')),
     )
 
     on_gazebo_init = RegisterEventHandler(
@@ -180,7 +190,8 @@ def generate_launch_description():
         OnProcessStart(
             target_action=bridge,
             on_start=[
-                mavros
+                mavros,
+                micro_ros_agent,
             ],
         )
     )

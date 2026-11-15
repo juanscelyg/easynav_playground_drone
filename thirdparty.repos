@@ -11,3 +11,7 @@ repositories:
     type: git
     url: https://github.com/juanscelyg/PX4-gazebo-models.git
     version: easynav
+  ThirdParty/robots/micro_ros_agent:
+    type: git
+    url: https://github.com/micro-ROS/micro-ROS-Agent.git
+    version: rolling
